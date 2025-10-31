@@ -243,7 +243,7 @@ async def start_interview(
             api_key=EMERGENT_LLM_KEY,
             session_id=f"resume_parse_{session.id}",
             system_message="You are an expert resume analyzer and technical interviewer. Extract key skills, experience, and technical competencies from resumes."
-        ).with_model("gemini", "gemini-1.5-pro")
+        ).with_model("gemini", "gemini-2.5-pro")
         
         resume_text = f"Uploaded resume for {job_title or 'a position'}" + (f" at {company}" if company else "") + (f" with {experience} experience" if experience else "")
         
@@ -276,7 +276,7 @@ Conduct a professional interview with:
 - Follow-up questions based on responses
 
 Ask ONE question at a time. Make questions progressively challenging based on their experience level."""
-        ).with_model("gemini", "gemini-1.5-pro")
+        ).with_model("gemini", "gemini-2.5-pro")
         
         first_q_message = UserMessage(
             text="Generate the first interview question. Make it warm and welcoming to start the interview. Return ONLY the question text, nothing else."
@@ -380,7 +380,7 @@ async def submit_response(
             - Areas to explore further
             
             Decide if this should be the last question (after 5-8 questions typically) or continue."""
-        ).with_model("gemini", "gemini-1.5-pro")
+        ).with_model("gemini", "gemini-2.5-pro")
         
         next_q_message = UserMessage(
             text=f"""The candidate just answered: "{answer.answer_text}"
@@ -456,7 +456,7 @@ async def end_interview(
             api_key=EMERGENT_LLM_KEY,
             session_id=f"feedback_{session_id}",
             system_message="You are an expert interview evaluator. Provide detailed, constructive feedback on interview performance."
-        ).with_model("gemini", "gemini-1.5-pro")
+        ).with_model("gemini", "gemini-2.5-pro")
         
         feedback_message = UserMessage(
             text=f"""Analyze this interview performance and provide detailed feedback:
