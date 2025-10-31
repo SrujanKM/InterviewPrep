@@ -141,6 +141,10 @@ export default function Interview() {
     }
 
     setLoading(true);
+    toast.loading('Submitting answer and generating next question... (10-15s)', {
+      id: 'submit-answer',
+      duration: Infinity
+    });
     stopMediaRecording();
 
     try {
@@ -163,23 +167,24 @@ export default function Interview() {
           audio_data: audioData
         },
         {
-          headers: { Authorization: `Bearer ${token}` }
+          headers: { Authorization: `Bearer ${token}` },
+          timeout: 45000  // 45 second timeout
         }
       );
 
       if (response.data.interview_complete) {
-        toast.success('Interview completed!');
+        toast.success('Interview completed!', { id: 'submit-answer' });
         handleEndInterview();
       } else {
         setQuestion(response.data.next_question);
         setQuestionNumber(response.data.question_number);
         setAnswer('');
         audioChunksRef.current = [];
-        toast.success('Answer submitted!');
+        toast.success('Answer submitted!', { id: 'submit-answer' });
       }
     } catch (error) {
       console.error('Error submitting answer:', error);
-      toast.error('Failed to submit answer');
+      toast.error('Failed to submit answer', { id: 'submit-answer' });
     } finally {
       setLoading(false);
     }
