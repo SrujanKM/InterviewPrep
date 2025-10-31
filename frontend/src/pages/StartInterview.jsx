@@ -40,6 +40,10 @@ export default function StartInterview() {
     }
 
     setLoading(true);
+    toast.loading('Analyzing your resume with AI... This may take 20-30 seconds', {
+      id: 'interview-start',
+      duration: Infinity
+    });
 
     try {
       const token = localStorage.getItem('token');
@@ -53,14 +57,15 @@ export default function StartInterview() {
         headers: {
           Authorization: `Bearer ${token}`,
           'Content-Type': 'multipart/form-data'
-        }
+        },
+        timeout: 60000  // 60 second timeout
       });
 
-      toast.success('Interview started!');
+      toast.success('Interview started!', { id: 'interview-start' });
       navigate(`/interview/${response.data.session_id}`);
     } catch (error) {
       console.error('Error starting interview:', error);
-      toast.error(error.response?.data?.detail || 'Failed to start interview');
+      toast.error(error.response?.data?.detail || 'Failed to start interview', { id: 'interview-start' });
     } finally {
       setLoading(false);
     }
