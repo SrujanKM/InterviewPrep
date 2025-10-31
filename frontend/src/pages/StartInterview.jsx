@@ -172,7 +172,14 @@ export default function StartInterview() {
               size="lg"
               disabled={loading}
             >
-              {loading ? 'Starting Interview...' : 'Begin Interview'}
+              {loading ? (
+                <div className="flex items-center gap-2">
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  Analyzing Resume with AI (20-30s)...
+                </div>
+              ) : (
+                'Begin Interview'
+              )}
             </Button>
           </form>
         </Card>
